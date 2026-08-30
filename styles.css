@@ -446,9 +446,12 @@ a{ color: inherit; }
   align-items: start;
 }
 .about-media img{
+  width: 100%;
+  height: auto;
   border-radius: var(--radius);
-  aspect-ratio: 1200 / 1600;
+  aspect-ratio: 4 / 3;
   object-fit: cover;
+  object-position: 50% 20%;
   border: 1px solid var(--card-border);
 }
 .pull-quote{
@@ -493,9 +496,12 @@ a{ color: inherit; }
   align-items: start;
 }
 .process-media img{
+  width: 100%;
+  height: auto;
   border-radius: var(--radius);
-  aspect-ratio: 1100 / 1648;
+  aspect-ratio: 3 / 2;
   object-fit: cover;
+  object-position: 50% 12%;
   border: 1px solid var(--card-border);
 }
 .process-list{
@@ -591,31 +597,6 @@ a{ color: inherit; }
 /* ==========================================================================
    Opinie
    ========================================================================== */
-.opinie-head{
-  display: flex;
-  align-items: flex-end;
-  justify-content: space-between;
-  gap: 20px;
-  flex-wrap: wrap;
-}
-.opinie-head h2{ margin-bottom: 0; }
-.carousel-controls{ display: flex; gap: 10px; flex: none; }
-.carousel-btn{
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  width: 48px;
-  height: 48px;
-  border-radius: var(--radius);
-  border: 1.5px solid var(--card-border-hi);
-  background: var(--card);
-  color: var(--text);
-  cursor: pointer;
-  transition: border-color 0.2s var(--ease), color 0.2s var(--ease), transform 0.2s var(--ease);
-}
-.carousel-btn:hover{ border-color: var(--accent); color: var(--accent); }
-.carousel-btn:active{ transform: scale(0.94); }
-
 .quotes-carousel{
   display: flex;
   gap: 20px;
@@ -723,7 +704,12 @@ a{ color: inherit; }
 .cta-final{ padding: 110px 0; }
 .cta-final-inner{ text-align: center; max-width: 640px; }
 .cta-final-inner p{ margin: 0 0 28px; }
-.cta-final-inner .btn{ margin: 0 auto; }
+.cta-final-buttons{
+  display: flex;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 14px;
+}
 
 .site-footer{ border-top: 1px solid var(--card-border); }
 .footer-inner{
@@ -735,6 +721,7 @@ a{ color: inherit; }
   padding: 40px 0 32px;
 }
 .footer-tagline{ font-size: 0.9rem; margin-top: 6px; }
+.footer-links{ display: flex; gap: 20px; }
 .footer-bottom{ border-top: 1px solid var(--card-border); padding: 20px 24px; }
 .footer-bottom p{ font-size: 0.82rem; margin: 0; }
 
@@ -830,12 +817,7 @@ a{ color: inherit; }
   padding-bottom: calc(12px + env(safe-area-inset-bottom));
 }
 .sticky-cta.is-visible{ transform: translateY(0); pointer-events: auto; }
-.sticky-cta span{
-  font-size: 0.86rem;
-  font-weight: 700;
-  color: var(--text);
-}
-.sticky-cta .btn{ flex: none; }
+.sticky-cta .btn{ flex: 1; }
 
 /* ==========================================================================
    Reveal on scroll — visible by default (safe fallback if JS never runs).
@@ -904,12 +886,12 @@ a{ color: inherit; }
   .sticky-cta{ display: none !important; } /* mobile-only pattern */
 }
 
-@media (min-width: 1024px){
+@media (min-width: 1120px){
   .primary-nav{ display: flex; }
   .nav-toggle{ display: none; }
 }
 
-@media (max-width: 1023px){
+@media (max-width: 1119px){
   .primary-nav{
     position: fixed;
     top: 72px;
