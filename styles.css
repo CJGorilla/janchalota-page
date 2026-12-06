@@ -905,11 +905,13 @@ a{ color: inherit; }
     align-items: flex-start;
     padding: 32px 24px;
     gap: 22px;
-    transform: translateX(100%);
-    transition: transform 0.3s var(--ease);
+    /* clip-path zamiast translateX: przesunięte menu poszerzało stronę na telefonie do 2× ekranu */
+    clip-path: inset(0 0 0 100%);
+    visibility: hidden;
+    transition: clip-path 0.3s var(--ease), visibility 0s 0.3s;
     overflow-y: auto;
   }
-  .primary-nav.open{ transform: translateX(0); }
+  .primary-nav.open{ clip-path: inset(0); visibility: visible; transition: clip-path 0.3s var(--ease); }
   .primary-nav a:not(.btn){ font-size: 1.05rem; }
   .primary-nav .lang-switch{ padding-left: 0; margin-top: 4px; }
   .nav-toggle{ display: flex; }
@@ -921,3 +923,69 @@ a{ color: inherit; }
 @media (max-width: 859px){
   .cta-final{ padding-bottom: 130px; } /* room above the sticky bar */
 }
+
+/* ==========================================================================
+   Strona dla wspinaczy (06.12.2026): hero z filmem, oferta, ankieta
+   ========================================================================== */
+.hero-film{ position: relative; min-height: 88vh; display: flex; align-items: flex-end; overflow: hidden; padding: 120px 0 72px; isolation: isolate; }
+.hero-bg{ position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; z-index: -2; }
+.hero-film::after{ content: ""; position: absolute; inset: 0; z-index: -1;
+  background: linear-gradient(180deg, rgba(13,13,14,.3) 0%, rgba(13,13,14,.6) 30%, rgba(13,13,14,.8) 55%, rgba(13,13,14,.95) 100%); }
+.hero-film h1, .hero-film .hero-sub, .hero-film .eyebrow{ text-shadow: 0 2px 6px rgba(0,0,0,.85), 0 0 24px rgba(0,0,0,.6); }
+.hero-film-inner{ width: 100%; }
+.hero-film h1{ max-width: 14ch; }
+.hero-sub-lead{ font-size: 1.3rem; font-weight: 600; color: var(--text); max-width: 34ch; }
+.hero-film .tag-row li{ color: var(--text); border-color: rgba(255,255,255,.25); background: rgba(13,13,14,.4); }
+
+@media (min-width: 860px){ .offer-grid{ grid-template-columns: repeat(2, 1fr); } }
+.offer-grid .service-card{ display: flex; flex-direction: column; }
+.offer-grid .card-actions{ margin-top: auto; padding-top: 18px; }
+.check-list{ list-style: none; padding: 0; margin: 16px 0; }
+.check-list li{ position: relative; padding: 6px 0 6px 24px; }
+.check-list li::before{ content: "→"; position: absolute; left: 0; color: var(--accent); font-weight: 700; }
+.offer-extra{ margin-top: 28px; text-align: center; color: var(--text-muted); }
+.plan-card{ max-width: 760px; margin: 0 auto; }
+.steps{ max-width: 760px; margin: 32px 0 0; padding-left: 22px; }
+.steps li{ padding: 10px 0; color: var(--text-muted); }
+.steps li strong{ color: var(--text); }
+.steps li::marker{ color: var(--accent); font-family: var(--font-num); font-weight: 700; }
+
+/* Ankieta */
+.form-wrap{ max-width: 720px; margin: 0 auto; }
+.form-card{ padding: 28px; margin-top: 24px; }
+.form-card fieldset{ border: 0; padding: 0; margin: 0 0 22px; }
+.form-card legend, .form-card label.q{ display: block; font-weight: 700; color: var(--text); margin-bottom: 8px; }
+.form-card input[type=text], .form-card input[type=email], .form-card input[type=tel], .form-card input[type=url], .form-card select, .form-card textarea{
+  width: 100%; min-height: 48px; padding: 12px 14px; border-radius: var(--radius-sm); border: 1px solid var(--card-border-hi);
+  background: var(--bg); color: var(--text); font: inherit; }
+.form-card textarea{ min-height: 90px; resize: vertical; }
+.form-card input:focus, .form-card select:focus, .form-card textarea:focus{ outline: 2px solid var(--accent); outline-offset: 1px; }
+.form-card .opt{ display: flex; gap: 10px; align-items: flex-start; padding: 8px 0; cursor: pointer; min-height: 40px; }
+.form-card .opt input{ margin-top: 4px; accent-color: var(--accent); width: 18px; height: 18px; flex: none; }
+.form-card .hint{ font-size: .85rem; color: var(--text-muted); margin: 4px 0 0; }
+.flag-note{ border: 1px solid var(--accent); border-radius: var(--radius-sm); padding: 12px 14px; margin-top: 10px; }
+.pay-box{ border: 1px solid var(--accent); border-radius: var(--radius); padding: 24px; margin-top: 24px; }
+.pay-box .amount{ font-family: var(--font-num); font-size: 1.6rem; color: var(--accent); margin: 6px 0 14px; }
+[hidden]{ display: none !important; }
+.card-note{ font-size: .92rem; color: var(--text-muted); margin: 14px 0 0; }
+.copy-row{ display: flex; flex-wrap: wrap; gap: 10px; align-items: center; margin: 4px 0 14px; }
+.copy-row code{ font-family: var(--font-num); font-size: 1.02rem; color: var(--text); background: var(--bg); border: 1px solid var(--card-border-hi); border-radius: var(--radius-sm); padding: 8px 10px; word-break: break-word; }
+.copy-row .how-btn{ margin-top: 0; min-height: 40px; }
+#pay-live{ margin: 0 0 22px; }
+
+/* Pełnoekranowe panele ze zdjęciem w tle (jak Akademia), pod telefon z Instagrama */
+.hero-film{ min-height: 100svh; }
+.panel{ position: relative; isolation: isolate; min-height: 100svh; display: flex; align-items: flex-end;
+  background: var(--bg) var(--img) var(--pos, center 30%) / cover no-repeat; }
+.panel::before{ content: ""; position: absolute; inset: 0; z-index: -1;
+  background: linear-gradient(180deg, rgba(13,13,14,.2) 0%, rgba(13,13,14,.6) 45%, rgba(13,13,14,.95) 85%); }
+.panel > .wrap{ width: 100%; padding-top: 96px; padding-bottom: 72px; }
+.panel h2{ max-width: 18ch; }
+.panel-center{ align-items: center; }
+.panel-center::before{ background: rgba(13,13,14,.72); }
+.panel-steps{ list-style: none; counter-reset: k; padding: 0; margin: 24px 0 0; max-width: 620px; }
+.panel-steps li{ counter-increment: k; position: relative; padding: 14px 0 14px 44px; border-top: 1px solid rgba(255,255,255,.15); color: #d9d6d0; }
+.panel-steps li::before{ content: counter(k); position: absolute; left: 0; top: 12px; font-family: var(--font-num); font-weight: 700; font-size: 1.4rem; color: var(--accent); }
+.panel-steps li strong{ color: var(--text); }
+.glass{ background: rgba(20,20,22,.72); backdrop-filter: blur(6px); -webkit-backdrop-filter: blur(6px); border: 1px solid rgba(255,255,255,.12); }
+
