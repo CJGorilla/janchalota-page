@@ -1,0 +1,258 @@
+<!doctype html>
+<html lang="pl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Zapisy | Jan Chalota</title>
+<meta name="robots" content="noindex">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='12' fill='%230D0D0E'/%3E%3Ctext x='32' y='42' font-family='Georgia,serif' font-size='28' fill='%23FF5500' text-anchor='middle'%3EJC%3C/text%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Syne:wght@600;700;800&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+<header class="site-header" id="site-header">
+  <div class="wrap header-inner">
+    <a href="./" class="logo">Jan Chalota</a>
+    <a class="link-more" href="./#oferta">← Wróć do oferty</a>
+  </div>
+</header>
+
+<main id="main" class="section">
+  <div class="wrap form-wrap">
+
+    <form id="ankieta" novalidate>
+      <p class="eyebrow">Zapisy</p>
+      <h1>Krótka ankieta, około 3 minut</h1>
+      <p>Na końcu jednym kliknięciem wyślesz ją do mnie na WhatsApp. Kwotę, numer konta i tytuł przelewu zobaczysz od razu po wybraniu usługi.</p>
+
+      <div class="service-card form-card">
+        <fieldset>
+          <legend>Co wybierasz?</legend>
+          <p class="hint">Na ścianie (Kraków: Forteca, Avatar)</p>
+          <label class="opt"><input type="radio" name="format" value="analiza ruchu" data-cena="220" data-grupa="sciana" required> Pierwsze zajęcia: analiza ruchu 1:1, 90 min · 220 zł</label>
+          <label class="opt"><input type="radio" name="format" value="zajęcia 1:1" data-cena="150" data-grupa="sciana"> Zajęcia 1:1, 60 min · 150 zł</label>
+          <label class="opt"><input type="radio" name="format" value="pakiet 4 × 1:1" data-cena="560" data-grupa="sciana"> Pakiet 4 zajęć 1:1 · 560 zł</label>
+          <label class="opt"><input type="radio" name="format" value="ekipa" data-grupa="sciana" data-ekipa> Przychodzę z ekipą (2–4 osoby), cykl 4 zajęć</label>
+          <label class="opt"><input type="radio" name="format" value="sekcja" data-cena="340" data-grupa="sciana"> Sekcja, raz w tygodniu · 340 zł/mies.</label>
+          <label class="opt"><input type="radio" name="format" value="dopisz do grupy" data-grupa="sciana"> Nie mam ekipy, dopisz mnie do grupy</label>
+          <p class="hint">Online</p>
+          <label class="opt"><input type="radio" name="format" value="prowadzenie online" data-cena="550" data-grupa="online"> Prowadzenie online, pierwszy miesiąc · 550 zł</label>
+          <label class="opt"><input type="radio" name="format" value="online po zajęciach na ścianie" data-cena="350" data-grupa="online"> Online, trenowałem już u Ciebie na ścianie · 350 zł</label>
+          <label class="opt"><input type="radio" name="format" value="plan + ocena techniki" data-cena="300" data-grupa="online"> Plan + ocena techniki, jednorazowo · 300 zł</label>
+        </fieldset>
+
+        <fieldset id="pole-ekipa" hidden>
+          <label class="q" for="ile">Ile osób w ekipie (razem z Tobą)?</label>
+          <select id="ile" name="ile">
+            <option value="2" data-cena="480">2 osoby · 120 zł za osobę za zajęcia (480 zł za cykl)</option>
+            <option value="3" data-cena="400">3 osoby · 100 zł za osobę za zajęcia (400 zł za cykl)</option>
+            <option value="4" data-cena="360">4 osoby · 90 zł za osobę za zajęcia (360 zł za cykl)</option>
+          </select>
+          <label class="q" for="ekipa" style="margin-top:14px">Imiona osób z ekipy</label>
+          <input type="text" id="ekipa" name="ekipa">
+          <p class="hint">Każda osoba płaci za siebie, więc każda wypełnia tę ankietę osobno.</p>
+        </fieldset>
+
+        <div class="pay-box" id="pay-live" hidden></div>
+
+        <fieldset>
+          <label class="q" for="imie">Imię i nazwisko</label>
+          <input type="text" id="imie" name="imie" required autocomplete="name">
+        </fieldset>
+        <fieldset>
+          <label class="q" for="kontakt">Telefon albo e-mail</label>
+          <input type="text" id="kontakt" name="kontakt" required autocomplete="tel">
+        </fieldset>
+        <fieldset>
+          <label class="q" for="staz">Od kiedy się wspinasz?</label>
+          <input type="text" id="staz" name="staz" placeholder="np. 2 lata">
+        </fieldset>
+        <fieldset>
+          <label class="q" for="wycena">Najtrudniejsza droga albo bald, jaki zrobiłeś</label>
+          <input type="text" id="wycena" name="wycena" placeholder="np. 6b+ na wędkę, 6A bald">
+        </fieldset>
+        <fieldset>
+          <label class="q" for="cel">Cel na najbliższe 3 miesiące</label>
+          <textarea id="cel" name="cel"></textarea>
+        </fieldset>
+
+        <fieldset id="pole-sciana">
+          <label class="q" for="terminy">Kiedy możesz? (dni, godziny)</label>
+          <input type="text" id="terminy" name="terminy" placeholder="np. wt i czw po 18">
+          <label class="q" for="sciana" style="margin-top:14px">Która ściana?</label>
+          <select id="sciana" name="sciana">
+            <option>Obojętnie</option>
+            <option>Forteca</option>
+            <option>Avatar</option>
+          </select>
+        </fieldset>
+
+        <fieldset id="pole-online" hidden>
+          <label class="q" for="ileTydz">Ile razy w tygodniu możesz trenować?</label>
+          <input type="text" id="ileTydz" name="ileTydz">
+          <label class="q" for="gdzie" style="margin-top:14px">Gdzie się wspinasz?</label>
+          <input type="text" id="gdzie" name="gdzie">
+          <label class="q" for="nagranie" style="margin-top:14px">Link do nagrania (opcjonalnie)</label>
+          <input type="url" id="nagranie" name="nagranie" placeholder="np. Dysk Google, YouTube">
+        </fieldset>
+
+        <fieldset>
+          <label class="q" for="bol">Coś Cię boli? Co, od kiedy, jak mocno w skali 0–10 (opcjonalnie)</label>
+          <textarea id="bol" name="bol"></textarea>
+        </fieldset>
+
+        <fieldset>
+          <legend>Zaznacz, jeśli dotyczy</legend>
+          <label class="opt"><input type="checkbox" name="flaga" value="ból w nocy albo w spoczynku"> Ból w nocy albo w spoczynku</label>
+          <label class="opt"><input type="checkbox" name="flaga" value="drętwienie albo mrowienie"> Drętwienie albo mrowienie</label>
+          <label class="opt"><input type="checkbox" name="flaga" value="uraz z trzaskiem i obrzękiem"> Uraz z trzaskiem i obrzękiem</label>
+          <label class="opt"><input type="checkbox" name="flaga" value="ból po upadku"> Ból po upadku</label>
+          <p class="flag-note" id="flag-note" hidden>Zanim zaczniemy trening, pokaż to lekarzowi albo fizjoterapeucie. Możesz wysłać ankietę, wtedy porozmawiamy, jak wrócić do wspinania po diagnozie.</p>
+        </fieldset>
+
+        <fieldset>
+          <label class="opt"><input type="checkbox" name="zgoda" id="zgoda" required> Zgadzam się, żeby Jan Chalota przetwarzał podane dane, w tym informacje o moim zdrowiu, w celu przygotowania i prowadzenia treningu. Ankietę wysyłam sam przez WhatsApp.</label>
+          <label class="opt"><input type="checkbox" name="zasady" id="zasady" required> Wiem, że zajęcia odwołuję najpóźniej 24 h wcześniej, inaczej przepadają.</label>
+        </fieldset>
+
+        <p class="hint" id="blad" role="alert" hidden>Uzupełnij zaznaczone pola: wybór, imię, kontakt i obie zgody.</p>
+        <button type="submit" class="btn btn-primary"><span>Dalej</span><span class="arrow" aria-hidden="true">→</span></button>
+      </div>
+    </form>
+
+    <div id="gotowe" hidden>
+      <p class="eyebrow">Ostatni krok</p>
+      <h1 id="dzieki">Dzięki!</h1>
+      <p>Kliknij, żeby wysłać mi ankietę na WhatsApp. Wiadomość jest już gotowa, wystarczy „Wyślij”.</p>
+      <p><a class="btn btn-primary" id="wa-link" href="#" target="_blank" rel="noopener"><span>Wyślij na WhatsApp</span><span class="arrow" aria-hidden="true">→</span></a></p>
+      <div class="pay-box">
+        <p><strong id="pay-co"></strong></p>
+        <p class="amount" id="pay-kwota"></p>
+        <div id="pay-dane"></div>
+        <p class="hint">Odezwę się w ciągu 24 h z terminem.</p>
+      </div>
+      <p style="margin-top:24px"><a class="link-more" href="./">← Strona główna</a></p>
+    </div>
+
+  </div>
+</main>
+
+<script>
+(function () {
+  // Dane do przelewu. Puste konto = „dane wyślę na WhatsApp”.
+  var PLATNOSC = { konto: '84105014451000009151603116' };
+  var WA = '48576567593';
+
+  var form = document.getElementById('ankieta');
+  var show = function (id, on) { document.getElementById(id).hidden = !on; };
+  var wybrany = function () { return form.querySelector('input[name=format]:checked'); };
+  var esc = function (t) { var d = document.createElement('div'); d.textContent = t; return d.innerHTML; };
+  var kontoLadnie = PLATNOSC.konto.replace(/^(\d{2})(\d{4})(\d{4})(\d{4})(\d{4})(\d{4})(\d{4})$/, '$1 $2 $3 $4 $5 $6 $7');
+
+  function cena(r) {
+    if (!r) return '';
+    if (r.hasAttribute('data-ekipa')) return form.ile.options[form.ile.selectedIndex].dataset.cena;
+    return r.dataset.cena || '';
+  }
+  function usluga(r) {
+    return r.value + (r.hasAttribute('data-ekipa') ? ' ' + form.ile.value + ' os.' : '');
+  }
+  function tytul(r) {
+    return 'Jan Chalota – ' + usluga(r);
+  }
+  // Kwota + konto + tytuł, każde z przyciskiem „Kopiuj”
+  function platnosc(r) {
+    var c = cena(r);
+    if (!c) return '<p>Kwotę podam, gdy dobiorę Ci grupę.</p>';
+    var h = '<p class="amount">Do zapłaty: ' + c + ' zł</p>';
+    if (!PLATNOSC.konto) return h + '<p>Dane do przelewu wyślę Ci w odpowiedzi na WhatsApp.</p>';
+    return h +
+      '<p class="hint">Numer konta</p>' +
+      '<p class="copy-row"><code>' + kontoLadnie + '</code><button type="button" class="how-btn" data-copy="' + PLATNOSC.konto + '">Kopiuj</button></p>' +
+      '<p class="hint">Tytuł przelewu</p>' +
+      '<p class="copy-row"><code>' + esc(tytul(r)) + '</code><button type="button" class="how-btn" data-copy="' + esc(tytul(r)) + '">Kopiuj</button></p>';
+  }
+
+  function sync() {
+    var r = wybrany();
+    var g = r ? r.dataset.grupa : 'sciana';
+    show('pole-ekipa', !!(r && r.hasAttribute('data-ekipa')));
+    show('pole-sciana', g === 'sciana');
+    show('pole-online', g === 'online');
+    var box = document.getElementById('pay-live');
+    box.hidden = !r;
+    if (r) box.innerHTML = platnosc(r);
+  }
+  form.addEventListener('change', sync);
+  form.querySelectorAll('input[name=flaga]').forEach(function (f) {
+    f.addEventListener('change', function () {
+      show('flag-note', form.querySelector('input[name=flaga]:checked') !== null);
+    });
+  });
+
+  // Kopiowanie jednym kliknięciem (działa w obu miejscach: w ankiecie i na ekranie końcowym)
+  document.addEventListener('click', function (e) {
+    var btn = e.target.closest('[data-copy]');
+    if (!btn) return;
+    var ok = function () { btn.textContent = 'Skopiowane ✓'; setTimeout(function () { btn.textContent = 'Kopiuj'; }, 2000); };
+    var tekst = btn.getAttribute('data-copy');
+    if (navigator.clipboard) {
+      navigator.clipboard.writeText(tekst).then(ok, function () { window.prompt('Skopiuj:', tekst); });
+    } else {
+      window.prompt('Skopiuj:', tekst);
+    }
+  });
+
+  // ?f=sciana | online | plan — zaznacza pierwszą pasującą opcję
+  var f = new URLSearchParams(location.search).get('f');
+  var start = f === 'online' ? 'prowadzenie online' : f === 'plan' ? 'plan + ocena techniki' : f === 'sciana' ? 'analiza ruchu' : null;
+  if (start) form.querySelector('input[name=format][value="' + start + '"]').checked = true;
+  sync();
+
+  form.addEventListener('submit', function (e) {
+    e.preventDefault();
+    var r = wybrany();
+    var ok = r && form.imie.value.trim() && form.kontakt.value.trim() && form.zgoda.checked && form.zasady.checked;
+    show('blad', !ok);
+    if (!ok) return;
+
+    var ekipa = r.hasAttribute('data-ekipa');
+    var co = r.parentNode.textContent.trim().replace(/\s+/g, ' ') + (ekipa ? ', ' + form.ile.value + ' osoby' : '');
+    var v = function (n) { return form[n] ? form[n].value.trim() : ''; };
+    var lista = Array.prototype.map.call(form.querySelectorAll('input[name=flaga]:checked'), function (x) { return x.value; });
+
+    var linie = [
+      'Zgłoszenie ze strony janchalota.pl',
+      'Wybór: ' + co,
+      ekipa ? 'Ekipa: ' + v('ekipa') : '',
+      'Imię i nazwisko: ' + v('imie'),
+      'Kontakt: ' + v('kontakt'),
+      'Wspinam się od: ' + v('staz'),
+      'Najtrudniej: ' + v('wycena'),
+      'Cel na 3 mies.: ' + v('cel'),
+      r.dataset.grupa === 'sciana' ? 'Terminy: ' + v('terminy') + ' | Ściana: ' + v('sciana') : '',
+      r.dataset.grupa === 'online' ? 'Treningi/tydz.: ' + v('ileTydz') + ' | Gdzie: ' + v('gdzie') + ' | Nagranie: ' + v('nagranie') : '',
+      'Ból: ' + (v('bol') || '—'),
+      'Czerwone flagi: ' + (lista.length ? lista.join(', ') : 'brak'),
+      cena(r) ? 'Kwota: ' + cena(r) + ' zł, tytuł: ' + tytul(r) : '',
+      'Zgody: tak'
+    ].filter(Boolean);
+
+    var url = 'https://wa.me/' + WA + '?text=' + encodeURIComponent(linie.join('\n'));
+    document.getElementById('wa-link').href = url;
+
+    document.getElementById('dzieki').textContent = 'Dzięki, ' + v('imie').split(' ')[0] + '!';
+    document.getElementById('pay-co').textContent = co;
+    document.getElementById('pay-kwota').hidden = true;
+    document.getElementById('pay-dane').innerHTML = platnosc(r);
+    form.hidden = true;
+    show('gotowe', true);
+    window.scrollTo(0, 0);
+  });
+})();
+</script>
+</body>
+</html>

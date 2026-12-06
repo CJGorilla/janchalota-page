@@ -1,0 +1,5 @@
+User-agent: *
+Allow: /
+Disallow: /ankieta.html
+
+Sitemap: https://janchalota.pl/sitemap.xml
