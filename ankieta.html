@@ -127,7 +127,7 @@
         <p class="amount" id="pay-kwota"></p>
         <div id="pay-dane"></div>
         <p class="hint">Odezwę się w ciągu 24 h z terminem.</p>
-        <p id="termin" hidden><a class="btn btn-ghost" href="https://calendar.app.google/DhJFmcpnRJD5keKx7" target="_blank" rel="noopener">Wybierz termin w kalendarzu</a></p>
+        <p id="termin" hidden><a class="btn btn-ghost" id="termin-link" href="https://cal.com/jan-chalota" target="_blank" rel="noopener">Wybierz termin w kalendarzu</a></p>
       </div>
       <p style="margin-top:24px"><a class="link-more" href="./">← Strona główna</a></p>
     </div>
@@ -243,7 +243,9 @@
     document.getElementById('pay-co').textContent = co;
     document.getElementById('pay-kwota').hidden = true;
     document.getElementById('pay-dane').innerHTML = platnosc(r);
-    document.getElementById('termin').hidden = r.value !== 'analiza ruchu';
+    var cal = { 'analiza ruchu': 'analiza-ruchu', 'zajęcia 1:1': 'trening1-1', 'pakiet 4 × 1:1': 'trening1-1', 'ekipa': 'ekipa', 'prowadzenie online': '15min' }[r.value];
+    document.getElementById('termin').hidden = !cal;
+    if (cal) document.getElementById('termin-link').href = 'https://cal.com/jan-chalota/' + cal;
     form.hidden = true;
     show('gotowe', true);
     window.scrollTo(0, 0);
