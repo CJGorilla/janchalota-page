@@ -31,7 +31,7 @@
       <div class="service-card form-card">
         <fieldset>
           <legend>Co wybierasz?</legend>
-          <p class="hint">Na ścianie (Kraków: Forteca, Avatar)</p>
+          <p class="hint">Na ścianie (Forteca, Kraków)</p>
           <label class="opt"><input type="radio" name="format" value="analiza ruchu" data-cena="220" data-grupa="sciana" required> Pierwsze zajęcia: analiza ruchu 1:1, 90 min · 220 zł</label>
           <label class="opt"><input type="radio" name="format" value="zajęcia 1:1" data-cena="150" data-grupa="sciana"> Zajęcia 1:1, 60 min · 150 zł</label>
           <label class="opt"><input type="radio" name="format" value="pakiet 4 × 1:1" data-cena="560" data-grupa="sciana"> Pakiet 4 zajęć 1:1 · 560 zł</label>
@@ -82,12 +82,6 @@
         <fieldset id="pole-sciana">
           <label class="q" for="terminy">Kiedy możesz? (dni, godziny)</label>
           <input type="text" id="terminy" name="terminy" placeholder="np. wt i czw po 18">
-          <label class="q" for="sciana" style="margin-top:14px">Która ściana?</label>
-          <select id="sciana" name="sciana">
-            <option>Obojętnie</option>
-            <option>Forteca</option>
-            <option>Avatar</option>
-          </select>
         </fieldset>
 
         <fieldset id="pole-online" hidden>
@@ -133,6 +127,7 @@
         <p class="amount" id="pay-kwota"></p>
         <div id="pay-dane"></div>
         <p class="hint">Odezwę się w ciągu 24 h z terminem.</p>
+        <p id="termin" hidden><a class="btn btn-ghost" href="https://calendar.app.google/DhJFmcpnRJD5keKx7" target="_blank" rel="noopener">Wybierz termin w kalendarzu</a></p>
       </div>
       <p style="margin-top:24px"><a class="link-more" href="./">← Strona główna</a></p>
     </div>
@@ -233,7 +228,7 @@
       'Wspinam się od: ' + v('staz'),
       'Najtrudniej: ' + v('wycena'),
       'Cel na 3 mies.: ' + v('cel'),
-      r.dataset.grupa === 'sciana' ? 'Terminy: ' + v('terminy') + ' | Ściana: ' + v('sciana') : '',
+      r.dataset.grupa === 'sciana' ? 'Terminy: ' + v('terminy') : '',
       r.dataset.grupa === 'online' ? 'Treningi/tydz.: ' + v('ileTydz') + ' | Gdzie: ' + v('gdzie') + ' | Nagranie: ' + v('nagranie') : '',
       'Ból: ' + (v('bol') || '—'),
       'Czerwone flagi: ' + (lista.length ? lista.join(', ') : 'brak'),
@@ -248,6 +243,7 @@
     document.getElementById('pay-co').textContent = co;
     document.getElementById('pay-kwota').hidden = true;
     document.getElementById('pay-dane').innerHTML = platnosc(r);
+    document.getElementById('termin').hidden = r.value !== 'analiza ruchu';
     form.hidden = true;
     show('gotowe', true);
     window.scrollTo(0, 0);
