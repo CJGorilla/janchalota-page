@@ -53,12 +53,12 @@ function rysuj(gora) {
   if (gora) scrollTo(0, 0); tik();
 }
 const wklej = h`<label class="pole"><span>Wklej całą wiadomość albo sam link</span><textarea id="wkl" autocomplete="off"></textarea></label><button type="button" class="btn gl sz" data-a="wklej">Wczytaj plan</button>`;
-const start = () => h`<h1>Twój trening</h1><br>${uszk ? h`<div class="karta uwaga"><p>Zapis w tym telefonie jest uszkodzony. Wklej ostatni link od Jana, a potem kopię, jeśli ją masz.</p></div>` : ''}<div class="karta"><p>Nie ma tu jeszcze planu. Skopiuj wiadomość od Jana i wklej ją poniżej.</p>${wklej}</div>`;
+const start = () => h`<h1>Twój trening</h1><br>${uszk ? h`<div class="karta uwaga"><p>Zapis w tym telefonie jest uszkodzony. Wklej ostatni link od Jana, a potem kopię, jeśli ją masz.</p></div>` : ''}<div class="karta"><p>${komunikat || 'Nie ma tu jeszcze planu. Skopiuj wiadomość od Jana i wklej ją poniżej.'}</p>${wklej}</div>`;
 
 function ekDzis() {
   const p = P(), n = wyb ?? nast(), d = p.dni[n], t = J.czas(d, p), kr = J.krotka(d, p.gl).flat(), tk = J.czas({ cw: d.cw.filter((_, i) => kr.includes(i)) }, p), tw = tydz(), zm = d.cw.filter(swieza), bylo = moje().find(w => w.d === dzis()), sc = S.sciana.includes(dzis());
   return h`<div class="gora"><div><p class="mut" style="margin:0">${J.ladnie(dzis())}</p><h1>${d.n}</h1><p class="mut" style="margin:6px 0 0">${d.tem}</p></div></div>
-  ${!ikona() && ios && !moje().length && !S.trwa ? h`<div class="karta uwaga"><h2>Najpierw dodaj ikonę</h2><ol><li>Kliknij Udostępnij na dole Safari.</li><li>Wybierz „Do ekranu początkowego”.</li><li>Otwieraj trening zawsze z tej ikony.</li></ol><p class="mut ma">Safari i ikona mają osobną pamięć. Z ikony wyniki są bezpieczniejsze.</p></div>` : ''}
+  ${!ikona() && ios && !moje().length && !S.trwa ? h`<div class="karta uwaga"><h2>Najpierw dodaj ikonę</h2><ol><li>Kliknij Udostępnij na dole Safari.</li><li>Wybierz „Do ekranu początkowego”.</li><li>Jeśli ikona poprosi o plan, wklej w niej tę samą wiadomość od Jana.</li><li>Otwieraj trening zawsze z tej ikony.</li></ol><p class="mut ma">Safari i ikona mają osobną pamięć. Z ikony wyniki są bezpieczniejsze.</p></div>` : ''}
   ${S.trwa ? h`<div class="karta uwaga"><h2>Masz zaczęty trening</h2><p>${p.dni[S.trwa.w.dz].n}, ${J.ladnie(S.trwa.w.d)}</p><button type="button" class="btn gl sz" data-a="wroc">Wróć do treningu</button></div>` : ''}
   ${bylo && !S.trwa ? h`<div class="karta"><h2>Trening na dziś zrobiony</h2><p>${p.dni[bylo.dz]?.n || ''}. Następny z listy: ${d.n}.</p></div>` : ''}
   <div class="karta"><h2>${d.cw.length} ${d.cw.length === 1 ? 'ćwiczenie' : d.cw.length < 5 ? 'ćwiczenia' : 'ćwiczeń'}, ok. ${t} min</h2>${d.roz.length ? h`<p class="mut">Rozgrzewka: ${d.roz.map(i => cw(i, p).n).join(', ')}</p>` : ''}
@@ -184,7 +184,7 @@ const dlg = r => { put($('dlg'), r); if (!$('dlg').open) $('dlg').showModal(); $
 function wczytajPole(e) { const v = pola[e.dataset.i]; if (!v) return; const f = e.dataset.p; if (f === 'kg' || f === 'kp') v[f] = e.value.trim() === '' ? null : J.num(e.value, 0, 500, v[f]); else v.r = Math.round(J.num(e.value, 0, 600, v.r)); }
 const A = {
   ek(e) { ekran = e.dataset.k; komunikat = ''; rysuj(1); }, okkom() { komunikat = ''; rysuj(); }, zam, opis(e) { dlg(opis(e.dataset.i)); }, yt(e) { J.grajYt(e); },
-  async wklej() { if ($('wkl').value.trim().startsWith('{')) return kopiaZ($('wkl').value); try { if (await przyjmij($('wkl').value, 1)) { ekran = 'dzis'; wyb = null; history.replaceState(null, '', location.pathname + location.search); rysuj(1); } } catch (e) { J.toast(e.message); } },
+  async wklej() { if ($('wkl').value.trim().startsWith('{')) return kopiaZ($('wkl').value); try { if (await przyjmij($('wkl').value, 1)) { ekran = 'dzis'; wyb = null; komunikat = ''; history.replaceState(null, '', location.pathname + location.search); rysuj(1); } } catch (e) { J.toast(e.message); } },
   wyb(e) { wyb = +e.dataset.n; rysuj(1); },
   start(e) { const n = +e.dataset.n; S.trwa = { w: { id: J.rnd(12), p: P().id, nr: P().nr, dz: n, d: dzis(), z: Date.now(), kon: 0, w: [] }, krok: 0, kr: e.dataset.kr ? 1 : 0, zam: {}, kon: 0, ile: 0, inna: 0 }; krok = 0; pola = {}; zapisz(); ekran = 'tr'; navigator.storage?.persist?.().catch(() => {}); rysuj(1); },
   wroc() { krok = S.trwa.krok; ekran = 'tr'; rysuj(1); }, wyjdz() { zapT(); ekran = 'dzis'; pusc(); rysuj(1); },
@@ -213,7 +213,12 @@ document.addEventListener('input', e => { const t = e.target; if (t.dataset.p) w
 document.addEventListener('change', async e => { const t = e.target; if (t.dataset.r === 'bol') rysuj(); if (t.dataset.c === 'inna') { S.trwa.inna = t.checked ? 1 : 0; zapT(); }
   if (t.id === 'plik' && t.files[0]) kopiaZ(t.files[0].size > 5e6 ? '' : await t.files[0].text()); });
 function kopiaZ(t) { try { const n = czytaj(JSON.parse(t)); if (!n.plan && !n.wpisy.length) throw 0; if (!confirm(`W kopii są treningi: ${n.wpisy.length}. Dołączyć je do obecnych?`)) return; S.wpisy = J.scal(S.wpisy, n.wpisy); S.sciana = [...new Set([...S.sciana, ...n.sciana])]; if (n.plan && (!S.plan || n.plan.id === S.plan.id && n.plan.nr > S.plan.nr)) S.plan = n.plan; zapisz(); rysuj(1); J.toast('Kopia wczytana.'); } catch { J.toast('To nie jest kopia z tej strony.'); } }
-async function zLinku() { if (!/^#p\d\./.test(location.hash)) return; try { await przyjmij(location.hash, 0); } catch (e) { komunikat = e.message; } }
+/* iPhone ucina długi link zapisany w ikonie. Link w ikonie jest zawsze ten sam, więc gdy plan już jest, nie strasz nim przy każdym otwarciu. */
+async function zLinku() {
+  if (!/^#p\d\./.test(location.hash)) return; const cicho = ikona() && S.plan, przed = komunikat; let nowy = false;
+  try { nowy = await przyjmij(location.hash, 0); } catch (e) { komunikat = ikona() ? 'Ikona nie przeniosła planu. Skopiuj wiadomość od Jana i wklej ją poniżej.' : e.message; }
+  if (cicho && !nowy) komunikat = przed;
+}
 addEventListener('hashchange', async () => { await zLinku(); rysuj(1); });
 addEventListener('storage', e => { if (e.key === KEY && !S.trwa && e.newValue) { try { zapis = e.newValue; S = czytaj(JSON.parse(e.newValue)); rysuj(); } catch { } } });
 if ('serviceWorker' in navigator && location.protocol !== 'file:') navigator.serviceWorker.register('sw.js').catch(() => {});

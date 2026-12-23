@@ -1,5 +1,5 @@
 /* Działa bez internetu: najpierw sieć (do 3 s), potem kopia. Filmy zostają w sieci. Po zmianie plików podnieś numer. */
-const V = 'jc-1', PLIKI = ['index.html', 'plan.html', 'styl.css', 'baza.js', 'audyt.js', 'wspolne.js', 'generator.js', 'trener.js', 'klient.js', 'ikona-180.png', 'fonty/Syne.ttf', 'fonty/PlusJakartaSans.ttf', 'fonty/SpaceGrotesk.ttf'];
+const V = 'jc-2', PLIKI = ['index.html', 'plan.html', 'styl.css', 'baza.js', 'audyt.js', 'wspolne.js', 'generator.js', 'trener.js', 'klient.js', 'ikona-180.png', 'fonty/Syne.ttf', 'fonty/PlusJakartaSans.ttf', 'fonty/SpaceGrotesk.ttf'];
 self.addEventListener('install', e => e.waitUntil(caches.open(V).then(c => c.addAll(PLIKI.map(p => new Request(p, { cache: 'reload' })))).then(() => self.skipWaiting())));
 self.addEventListener('activate', e => e.waitUntil(caches.keys().then(k => Promise.all(k.filter(x => x.startsWith('jc-') && x !== V).map(x => caches.delete(x)))).then(() => self.clients.claim())));
 self.addEventListener('fetch', e => {
